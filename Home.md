@@ -1,0 +1,44 @@
+Welcome to the ca-water-network wiki!
+
+# Queries
+
+The water network application is driven by a number of queries from the client to the server.  The response from all server requests are JSON responses.  Users can use this same interface to make their own specialized queries to the system.  The water network is stored in a mongodb style database, and the query interface allows queries similar to what is allowed via that interface.  Any part of the JSON schema can be queried.  The actual [schema](https://github.com/ucd-cws/calvin-network-data/tree/master/json-schema) for the data can be investigated or simple example data examples can be taken from the application.  As in [mongodb](http://docs.mongodb.org/manual/tutorial/query-documents/) query interface supports a filter parameter and a projection parameter.  
+
+## Examples
+
+* single node/link - This first query is not a standard mongo query, but allows for getting a single item 
+from the system.
+```
+http://cwn.casil.ucdavis.edu/mqe/get?prmname=C1
+```
+
+* query by filters.  ex: query by type
+```
+http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Junction"}]
+```
+
+* multiple filters
+```
+http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Diversion"},{"properties.amplitude":{"$gt":0}}]
+```
+* query for text, this queries the name, description, and links.
+```
+http://cwn.casil.ucdavis.edu/mqe/query?text=yolo
+
+```
+
+* Projections - Use projection to limit the values to get back
+```
+http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Diversion"},{"properties.amplitude":{"$gt":0}}]&projection={"properties.prmname":1}
+```
+
+* query paging.  You can limit the number of requests that are returned.
+```
+http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Junction"}]&start=10&stop=16
+```
+
+* Combination - You can use all parameters at once
+```
+http://cwn.casil.ucdavis.edu/mqe/query?text=farm&filters[{"properties.type":"Junction"}]&start=10&stop=16
+```
+
