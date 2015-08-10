@@ -42,3 +42,12 @@ http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Junction"}]&
 http://cwn.casil.ucdavis.edu/mqe/query?text=farm&filters[{"properties.type":"Junction"}]&start=10&stop=16
 ```
 
+## Extended queries
+
+A good method of further expanding the power of the query tool, is to include standard JSON tools to modify the output of the queries.  You can use this to remove the headers from the response, or to modify the JSON itself.
+
+* Initial Storage - This query returns the initial storage capacity for all reservoirs in the system.  It uses [httpie](https://github.com/jkbrzt/httpie) a simple command-line tool and [jq](http://stedolan.github.io/jq/), a commandline JSON manipulation tool.
+```
+http 'http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Surface Storage"}]&projection={"_id":0,"properties.prmname":1,"properties.initialstorage":1}&start=0&stop=100'  |
+ jq -r '.items[].properties | "\(.prmname),\(.initialstorage)" ' 
+```
