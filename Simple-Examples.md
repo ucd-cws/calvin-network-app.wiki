@@ -1,0 +1,47 @@
+## Examples
+
+* single node/link - This first query is not a standard mongo query, but allows for getting a single item 
+from the system.
+```
+http://cwn.casil.ucdavis.edu/mqe/get?prmname=C1
+```
+
+* query by filters.  ex: query by type
+```
+http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Junction"}]
+```
+
+* multiple filters
+```
+http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Diversion"},{"properties.amplitude":{"$gt":0}}]
+```
+* query for text, this queries the name, description, and links.
+```
+http://cwn.casil.ucdavis.edu/mqe/query?text=yolo
+
+```
+
+* Projections - Use projection to limit the values to get back
+```
+http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Diversion"},{"properties.amplitude":{"$gt":0}}]&projection={"properties.prmname":1}
+```
+
+* query paging.  You can limit the number of requests that are returned.
+```
+http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Junction"}]&start=10&stop=16
+```
+
+* Combination - You can use all parameters at once
+```
+http://cwn.casil.ucdavis.edu/mqe/query?text=farm&filters[{"properties.type":"Junction"}]&start=10&stop=16
+```
+
+## Extended queries
+
+A good method of further expanding the power of the query tool, is to include standard JSON tools to modify the output of the queries.  You can use this to remove the headers from the response, or to modify the JSON itself.
+
+* Initial Storage - This query returns the initial storage capacity for all reservoirs in the system.  It uses [httpie](https://github.com/jkbrzt/httpie) a simple command-line tool and [jq](http://stedolan.github.io/jq/), a commandline JSON manipulation tool.
+```
+http 'http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Surface Storage"}]&projection={"_id":0,"properties.prmname":1,"properties.initialstorage":1}&start=0&stop=100'  |
+ jq -r '.items[].properties | "\(.prmname),\(.initialstorage)" ' 
+```
