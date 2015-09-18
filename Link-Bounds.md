@@ -135,3 +135,4 @@ process.stdin.on('end', function() {
 http $q stop==3000 | ./getWinter.js > winter_bounds.csv
 ```
 
+We now have a table with the origin, terminus, and upper bounds for months Jan, Feb, and Mar.  This example can be found in this [Example Spreadsheet](https://docs.google.com/spreadsheets/d/1C2vqVCc4PMYp3tM9exgzVK_5RDd-H6ukULR5r1hBpsw/edit?usp=sharing).
