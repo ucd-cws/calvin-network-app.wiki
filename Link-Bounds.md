@@ -72,4 +72,66 @@ However, this isn't great, we only have one month, FEB, and we don't include our
 This is starting to get complicated using just JQ.  The problem is that we want to calculate winter flow. 
 Let's show how you could do this with Node.JS, a javascript language for your machine, not your browser.  
 
+```{js}
+#!/usr/bin/env node
+"use strict";
+let inJ=[];
+process.stdin.setEncoding('utf8');
+
+process.stdin.on('readable', function() {
+  var chunk = process.stdin.read();
+  if (chunk !== null) { inJ.push(chunk); }
+});
+
+process.stdin.on('end', function() {
+  let items=JSON.parse(inJ.join(''));
+  let up=[];
+
+  for (let i=0;i<items.length;i++) {
+    let item=items[i];
+    let p=item.properties;
+    for (let b=0;b<p.bounds.length;b++) {
+      let bound=p.bounds[b];
+      switch(bound.type) {
+        case('UBC'):
+          up.push([p.origin,p.terminus,bound.type,bound.bound,bound.bound,bound.bound]);
+          break;
+        case('UBM'):
+          up.push([p.origin,p.terminus,bound.type,
+              bound.bound[1][1],bound.bound[2][1],bound.bound[3][1]]);
+        break;
+        case('UBT'):
+        case('EQT'):
+          let m_tot=[0,0,0,0,0,0,0,0,0,0,0,0,0];
+          let m_cnt=[0,0,0,0,0,0,0,0,0,0,0,0,0];
+        // Loop through time-series average months for 2000s
+        for (var t=0;t<bound.bound.length;t++) {
+          let ts=bound.bound[t];
+          let tsd=new Date(ts[0]);
+          if (tsd.getFullYear() >= 2000) {
+            let m_cur=tsd.getMonth()+1;
+            m_tot[m_cur]+=ts[1];
+            m_cnt[m_cur]++;
+          }
+        }
+        up.push([p.origin,p.terminus,
+            bound.type,m_tot[1],m_tot[2]/m_cnt[2],m_tot[3]/m_cnt[3]]);
+        break;
+        case('NOB'):
+          up.push([p.origin,p.terminus,bound.type,1e6,1e6,1e6]);
+          break;
+        default:
+      }
+    }
+  }
+    process.stdout.write(['origin','terminus','type','JAN','FEB','MAR'].join(',')+"\n");
+    for (let i=0;i<up.length;i++) {
+      process.stdout.write(up[i].join(',')+"\n");
+    }
+});
+```
+
+```{bash}
+http $q stop==3000 | ./getWinter.js > winter_bounds.csv
+```
 
