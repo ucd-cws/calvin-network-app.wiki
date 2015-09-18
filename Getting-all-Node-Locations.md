@@ -1,7 +1,7 @@
 Let's look at an example where you want to get the locations of all the nodes from the network.  This a fairly simple query, if we break it down into parts.  First, we'll show how to select only what you need from the server, then  we will show how to convert to csv, and finally getting every node from the system.
 
 The final csv version of this, can be seen in this 
-[example table](https://www.google.com/fusiontables/DataSource?docid=167M9BBI_I-n3nf0MN8rQI30FnJrmYWy8FL8sYve8), which shows the all the nodes.  If you are impatient, the query is below, read on for more information.
+[example table](https://www.google.com/fusiontables/DataSource?docid=167M9BBI_I-n3nf0MN8rQI30FnJrmYWy8FL8sYve8), or this [example spreadsheet](https://docs.google.com/spreadsheets/d/1C2vqVCc4PMYp3tM9exgzVK_5RDd-H6ukULR5r1hBpsw/edit?usp=sharing) which shows the all the nodes.  If you are impatient, the query is below, read on for more information.
 
 ```{bash}
 echo "prmname,type,longtude,latitude" > nodes.csv; 
