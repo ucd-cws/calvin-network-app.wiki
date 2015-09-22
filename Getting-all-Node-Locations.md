@@ -226,7 +226,7 @@ The ```_items[]``` part of the jq command selects only the _items_ part of the r
 
 ## Adding in all the nodes.
 
-Now that we have one node figured out, we only need to change the filter to get all our nodes.  Since _Diversions_ are the only link type, let's select all others.  We will use the mongo ```$ne``` command to   get those.  Also, by default only 10 results are returned.  We will set the _stop_ parameter to a high number to get all nodes.  Finally, we'll save to a file, and add a header.  Our final query is below, and saves all 1000 or so nodes to a single file.
+Now that we have one node figured out, we only need to change the filter to get all our nodes.  Since _Diversions_ are the only link type, let's select all others.  We will use the mongo ```$ne``` command to get those.  Also, by default only 10 results are returned.  We will set the _stop_ parameter to a high number to get all nodes.  Finally, we'll save to a file, and add a header.  Our final query is below, and saves all 1000 or so nodes to a single file.
 
 ```{bash}
 echo "prmname,type,longtude,latitude" > nodes.csv; 
