@@ -118,8 +118,7 @@ http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Junct
 http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Junction"}]' stop==15
 ```
 
-Combination - You can use all parameters at once
-For example, querying text of "farm", filtering "type" of "Junction", starting from 10 and stopping at 16:
+Combination - You can use all parameters at once. For example, querying text of "farm", filtering "type" of "Junction", starting from 10 and stopping at 16:
 * Web browser
 ```
 http://cwn.casil.ucdavis.edu/mqe/query?text=farm&filters[{"properties.type":"Junction"}]&start=10&stop=16
