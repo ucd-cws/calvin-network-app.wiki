@@ -9,18 +9,26 @@ http://cwn.casil.ucdavis.edu/mqe/get?prmname=C1
 
 The "filters" can filter one or multiple kinds of data you want.
 
-### Query by type
+### Filter by type
 
-To show all that belong to a "type" in HOBBES, for example all "Junction".
+To show all those belong to a "type" in HOBBES. "type" in HOBBES include: Power Plant, Agricultural Demand, Junction, Pump Plant, Water Treatment, Surface Storage, Urban Demand, Sink, Groundwater Storage, Non-Standard Demand (case sensitive).
+For example filtering all "Power Plant" or "Junction".
 
 * Web browser
+```
+http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Power Plant"}]
+```
 ```
 http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Junction"}]
 ```
 * Terminal command
 ```
+http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Power Plant"}]'
+```
+```
 http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Junction"}]'
 ```
+
 ### Filter by region
 
 Show how to get all from one region
