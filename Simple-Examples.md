@@ -7,11 +7,11 @@ http://cwn.casil.ucdavis.edu/mqe/get?prmname=C1
 ```
 ## Filter 
 
-The fil
+The "filters" can filter one or multiple kinds of data you want.
 
 ### Filter by types
 
-Need to show all the types that there are.
+Need to show all the types that there are in HOBBES.
 
 * query by filters.  ex: query by type
 ```
