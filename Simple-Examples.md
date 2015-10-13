@@ -12,7 +12,7 @@ The "filters" can filter one or multiple kinds of data you want.
 ### Filter by type
 
 To show all those belong to a "type", which include: Power Plant, Agricultural Demand, Junction, Pump Plant, Water Treatment, Surface Storage, Urban Demand, Sink, Groundwater Storage, Non-Standard Demand (case sensitive).
-For example filtering all "Power Plant" or "Junction".
+For example filtering all "Power Plant" or "Junction":
 
 * Web browser
 ```
@@ -32,7 +32,7 @@ http GET http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"J
 ### Filter by region
 
 To show all those belong to a "region", which include: Central Coast, Colorado River, North Coast, North Lahontan, Sacramento River, San Francisco Bay, San Joaquin River, South Coast, South Lahontan, Tulare Lake (case sensitive).
-For example filtering all belong to "Central Coast" or "Tulare Lake".
+For example filtering all belong to "Central Coast" or "Tulare Lake":
 
 * Web browser
 ```
@@ -57,7 +57,7 @@ http GET http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.regionâ€
 Look at the Geometry for a bbox query
 
 ### Multiple filters
-To filter multiple kinds of data, for example those belong to "Diversion" in type, and {"$gt":0} in amplitude
+To filter multiple kinds of data, for example those belong to "Diversion" in type, and {"$gt":0} in amplitude:
 * Web browser
 ```
 http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Diversion"},{"properties.amplitude":{"$gt":0}}]
@@ -68,7 +68,7 @@ http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Diver
 ```
 ### Text Query
 
-The text query for text, this queries the name, description, and links.
+The text query for text, this queries the name, description, and links. For example, querying "yolo":
 
 * Web Browser
 ```
@@ -80,7 +80,7 @@ http http://cwn.casil.ucdavis.edu/mqe/query text==yolo
 ```
 
 ##  Projections - Use projection to limit the values to get back
-For example limiting the values of only "prmname" after filtering for "Diversion" in type, and {"$gt":0} in amplitude.
+For example limiting the values of only "prmname" after filtering for "Diversion" in type, and {"$gt":0} in amplitude:
 
 * Web browser
 ```
@@ -92,7 +92,8 @@ http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Diver
 ```
 
 
-Query paging.  You can limit the number of requests that are returned, for example starting from 10 and stopping at 16.
+Query paging.  
+You can limit the number of requests that are returned, for example starting from 10 and stopping at 16:
 * Web browser
 ```
 http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Junction"}]&start=10&stop=16
@@ -100,6 +101,21 @@ http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Junction"}]&
 * Terminal command
 ```
 http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Junction"}]' start==10 stop==16
+```
+The default is starting from 0 and stopping at 10, or stopping at the starting if starting is greater than 10 and stoping is not defined. You can limit only the starting or only the stopping, for example starting from 12 or stopping at 15:
+* Web browser
+```
+http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Junction"}]&start=12
+```
+```
+http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Junction"}]&stop=15
+```
+* Terminal command
+```
+http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Junction"}]' start==12
+```
+```
+http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Junction"}]' stop==15
 ```
 
 Combination - You can use all parameters at once
