@@ -48,7 +48,7 @@ http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.region”:�
 ```
 http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.region”:”Tulare Lake"}]'
 ```
-* Why using ”:” instead of ":"?
+* Why we have to use ”:” here, instead of ":" for the type filter?
 * How to filter subregion, for example the "Central Coast" include "Northern" and "Southern" two subregions?
 
 ### Filter by bounding box
