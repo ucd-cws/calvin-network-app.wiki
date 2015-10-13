@@ -11,7 +11,7 @@ The "filters" can filter one or multiple kinds of data you want.
 
 ### Filter by type
 
-To show all those belong to a "type" in HOBBES. "type" in HOBBES include: Power Plant, Agricultural Demand, Junction, Pump Plant, Water Treatment, Surface Storage, Urban Demand, Sink, Groundwater Storage, Non-Standard Demand (case sensitive).
+To show all those belong to a "type", which include: Power Plant, Agricultural Demand, Junction, Pump Plant, Water Treatment, Surface Storage, Urban Demand, Sink, Groundwater Storage, Non-Standard Demand (case sensitive).
 For example filtering all "Power Plant" or "Junction".
 
 * Web browser
@@ -31,7 +31,25 @@ http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Junct
 
 ### Filter by region
 
-Show how to get all from one region
+To show all those belong to a "region", which include: Central Coast, Colorado River, North Coast, North Lahontan, Sacramento River, San Francisco Bay, San Joaquin River, South Coast, South Lahontan, Tulare Lake (case sensitive).
+For example filtering all belong to "Central Coast" or "Tulare Lake".
+
+* Web browser
+```
+http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.region”:”Central Coast"}]
+```
+```
+http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.region”:”Tulare Lake"}]
+```
+* Terminal command
+```
+http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.region”:”Central Coast"}]'
+```
+```
+http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.region”:”Tulare Lake"}]'
+```
+* Why using ”:” instead of ":"?
+* How to filter subregion, for example the "Central Coast" include "Northern" and "Southern" two subregions?
 
 ### Filter by bounding box
 
