@@ -70,13 +70,17 @@ http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Diver
 
 The text query for text, this queries the name, description, and links.
 
+* Web Browser
 ```
 http://cwn.casil.ucdavis.edu/mqe/query?text=yolo
-
+```
+* Terminal command
+```
+http http://cwn.casil.ucdavis.edu/mqe/query text==yolo
 ```
 
 ##  Projections - Use projection to limit the values to get back
-For example limiting the values of only "prmname".
+For example limiting the values of only "prmname" after filtering for "Diversion" in type, and {"$gt":0} in amplitude.
 
 * Web browser
 ```
@@ -88,14 +92,24 @@ http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Diver
 ```
 
 
-* query paging.  You can limit the number of requests that are returned.
+Query paging.  You can limit the number of requests that are returned, for example starting from 10 and stopping at 16.
+* Web browser
 ```
 http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Junction"}]&start=10&stop=16
 ```
+* Terminal command
+```
+http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Junction"}]' start==10 stop==16
+```
 
-* Combination - You can use all parameters at once
+Combination - You can use all parameters at once
+* Web browser
 ```
 http://cwn.casil.ucdavis.edu/mqe/query?text=farm&filters[{"properties.type":"Junction"}]&start=10&stop=16
+```
+* Terminal command
+```
+http http://cwn.casil.ucdavis.edu/mqe/query text==farm filters=='[{"properties.type":"Junction"}]' start==10 stop==16
 ```
 
 ## Extended queries
