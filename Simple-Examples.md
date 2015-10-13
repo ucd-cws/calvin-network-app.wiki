@@ -1,27 +1,49 @@
-## Examples
+# Examples
 
 * single node/link - This first query is not a standard mongo query, but allows for getting a single item 
 from the system.
 ```
 http://cwn.casil.ucdavis.edu/mqe/get?prmname=C1
 ```
+## Filter 
+
+The fil
+
+### Filter by types
+
+Need to show all the types that there are.
 
 * query by filters.  ex: query by type
 ```
 http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Junction"}]
 ```
 
-* multiple filters
+### Filter by region
+
+Show how to get all from one region
+
+### Filter by bounding box
+
+Look at the Geometry for a bbox query
+
+### Multiple filters
+
+
 ```
 http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Diversion"},{"properties.amplitude":{"$gt":0}}]
 ```
-* query for text, this queries the name, description, and links.
+
+### Text Query
+
+The text query for text, this queries the name, description, and links.
+
 ```
 http://cwn.casil.ucdavis.edu/mqe/query?text=yolo
 
 ```
 
-* Projections - Use projection to limit the values to get back
+##  Projections - Use projection to limit the values to get back
+
 ```
 http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Diversion"},{"properties.amplitude":{"$gt":0}}]&projection={"properties.prmname":1}
 ```
