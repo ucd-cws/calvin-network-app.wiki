@@ -23,10 +23,10 @@ http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Junction"}]
 ```
 * Terminal command
 ```
-http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Power Plant"}]'
+http GET http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Power Plant"}]'
 ```
 ```
-http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Junction"}]'
+http GET http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Junction"}]'
 ```
 
 ### Filter by region
@@ -43,13 +43,14 @@ http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.region”:”Tulare
 ```
 * Terminal command
 ```
-http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.region”:”Central Coast"}]'
+http GET http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.region”:”Central Coast"}]'
 ```
 ```
-http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.region”:”Tulare Lake"}]'
+http GET http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.region”:”Tulare Lake"}]'
 ```
 * Why we have to use ”:” here, instead of ":" for the type filter?
 * How to filter subregion, for example the "Central Coast" include "Northern" and "Southern" two subregions?
+* For the Terminal command, starting with "http" or "http GET"?
 
 ### Filter by bounding box
 
@@ -72,10 +73,23 @@ http://cwn.casil.ucdavis.edu/mqe/query?text=yolo
 ```
 
 ##  Projections - Use projection to limit the values to get back
+For example limiting the values of only "prmname".
 
+* Web browser
 ```
 http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Diversion"},{"properties.amplitude":{"$gt":0}}]&projection={"properties.prmname":1}
 ```
+```
+http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Junction"}]
+```
+* Terminal command
+```
+http GET http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Power Plant"}]'
+```
+```
+http GET http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Junction"}]'
+```
+
 
 * query paging.  You can limit the number of requests that are returned.
 ```
