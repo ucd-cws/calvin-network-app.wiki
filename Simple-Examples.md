@@ -5,19 +5,22 @@ from the system.
 ```
 http://cwn.casil.ucdavis.edu/mqe/get?prmname=C1
 ```
-## Filter 
+## Query by filters 
 
 The "filters" can filter one or multiple kinds of data you want.
 
-### Filter by types
+### Query by type
 
-Need to show all the types that there are in HOBBES.
+To show all that belong to a "type" in HOBBES, for example all "Junction".
 
-* query by filters.  ex: query by type
+* Web browser
 ```
 http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Junction"}]
 ```
-
+* Terminal command
+```
+http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Junction"}]'
+```
 ### Filter by region
 
 Show how to get all from one region
