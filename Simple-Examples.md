@@ -57,12 +57,15 @@ http GET http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.regionâ€
 Look at the Geometry for a bbox query
 
 ### Multiple filters
-
-
+To filter multiple kinds of data, for example those belong to "Diversion" in type, and {"$gt":0} in amplitude
+* Web browser
 ```
 http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Diversion"},{"properties.amplitude":{"$gt":0}}]
 ```
-
+* Terminal command
+```
+http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Diversion"},{"properties.amplitude":{"$gt":0}}]'
+```
 ### Text Query
 
 The text query for text, this queries the name, description, and links.
@@ -79,15 +82,9 @@ For example limiting the values of only "prmname".
 ```
 http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Diversion"},{"properties.amplitude":{"$gt":0}}]&projection={"properties.prmname":1}
 ```
-```
-http://cwn.casil.ucdavis.edu/mqe/query?filters=[{"properties.type":"Junction"}]
-```
 * Terminal command
 ```
-http GET http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Power Plant"}]'
-```
-```
-http GET http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Junction"}]'
+http http://cwn.casil.ucdavis.edu/mqe/query filters=='[{"properties.type":"Diversion"},{"properties.amplitude":{"$gt":0}}]' projection=='{"properties.prmname":1}'
 ```
 
 
